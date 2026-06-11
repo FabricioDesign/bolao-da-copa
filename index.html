@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Bolão Oficial da Copa do Mundo 2026 - Acompanhe os palpites, participantes confirmados e informações da partida Brasil vs Marrocos.">
+    <meta name="keywords" content="bolão, copa 2026, brasil, marrocos, palpites, futebol">
+    <meta name="author" content="Fabricio Designer">
+    <meta name="robots" content="index, follow">
+    
+    <title>Bolão da Copa | Brasil vs Marrocos - FIFA World Cup 2026</title>
+    
+    <!-- Font Awesome (ícones profissionais) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts - estilo premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #F5F7F6 0%, #EBEDEA 100%);
+            color: #1a1a2e;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* Padrão de fundo elegante */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 20% 40%, rgba(0, 156, 59, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 40px 32px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .project-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #009C3B;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .main-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #009C3B, #002776);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .main-subtitle {
+            font-size: 0.9rem;
+            color: #666;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 24px;
+            display: inline-block;
+        }
+
+        /* ========== HERO PRINCIPAL ========== */
+        .hero {
+            background: #FFFFFF;
+            border-radius: 32px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+            padding: 48px 40px;
+            margin-bottom: 40px;
+            border: 1px solid #eaeef2;
+        }
+
+        .confronto {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .confronto-time {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .team {
+            text-align: center;
+        }
+
+        .team-flag {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+
+        .team-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .vs-divider {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #009C3B;
+        }
+
+        .match-info {
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .match-date {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .match-stadium {
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        /* Cards de informações */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: #F8F9FC;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s ease;
+            border: 1px solid #eef2f5;
+        }
+
+        .info-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .info-icon {
+            font-size: 1.8rem;
+            color: #009C3B;
+            margin-bottom: 12px;
+        }
+
+        .info-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #888;
+            margin-bottom: 6px;
+        }
+
+        .info-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        /* Contador Regressivo */
+        .countdown-section {
+            background: linear-gradient(135deg, #009C3B, #006B2A);
+            border-radius: 24px;
+            padding: 32px;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .countdown-label {
+            color: #FFDF00;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            text-align: center;
+        }
+
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .countdown-unit {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #FFDF00;
+            letter-spacing: 1px;
+        }
+
+        .countdown-status {
+            margin-top: 20px;
+            color: #FFFFFF;
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        /* Botão Principal */
+        .btn-wrapper {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #FFDF00;
+            color: #002776;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #FFD700;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Participantes Confirmados */
+        .participants-section {
+            background: #FFFFFF;
+            border-radius: 32px;
+            padding: 32px;
+            margin-bottom: 40px;
+            border: 1px solid #eaeef2;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: #009C3B;
+            font-size: 1.3rem;
+        }
+
+        .participants-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .participant-card {
+            background: #F0F2F5;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #333;
+            transition: all 0.2s;
+            border: 1px solid #e0e4e8;
+        }
+
+        .participant-card:hover {
+            background: #E8EBEF;
+            transform: translateY(-1px);
+        }
+
+        /* Steps / Como Participar */
+        .steps-section {
+            background: #FFFFFF;
+            border-radius: 32px;
+            padding: 32px;
+            margin-bottom: 40px;
+            border: 1px solid #eaeef2;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: #009C3B;
+            color: white;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 0 auto 16px;
+        }
+
+        .step-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1a1a2e;
+        }
+
+        .step-desc {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* Transparência */
+        .transparency-section {
+            background: #F8F9FC;
+            border-radius: 32px;
+            padding: 32px;
+            margin-bottom: 40px;
+            border: 1px solid #eef2f5;
+        }
+
+        .transparency-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .transparency-item {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: white;
+            border-radius: 16px;
+        }
+
+        .transparency-item i {
+            font-size: 1.5rem;
+            color: #009C3B;
+        }
+
+        .transparency-item span {
+            font-size: 0.85rem;
+            color: #444;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid #e0e0e0;
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        .footer p {
+            margin: 6px 0;
+        }
+
+        /* WhatsApp Fixo */
+        .whatsapp-fixed {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #25D366;
+            color: white;
+            padding: 14px 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s ease;
+            z-index: 100;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .whatsapp-fixed:hover {
+            transform: scale(1.02);
+            background: #20b359;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 24px 20px 40px; }
+            .main-title { font-size: 1.8rem; }
+            .hero { padding: 32px 24px; }
+            .team-flag { width: 70px; height: 70px; }
+            .team-name { font-size: 1.2rem; }
+            .countdown { gap: 24px; }
+            .countdown-number { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="bg-pattern"></div>
+
+<div class="container">
+    <!-- ================= CONFIGURAÇÃO ÚNICA DA PARTIDA ================= -->
+    <script>
+        // ⚠️ ALTERE APENAS ESTE OBJETO PARA CADA NOVO JOGO ⚠️
+        const jogo = {
+            // Times
+            timeCasa: "Brasil",
+            timeVisitante: "Marrocos",
+            
+            // Bandeiras (URLs oficiais)
+            bandeiraCasa: "https://flagicons.lipis.dev/flags/4x3/br.svg",
+            bandeiraVisitante: "https://flagicons.lipis.dev/flags/4x3/ma.svg",
+            
+            // Data e horário (formato ISO para contador)
+            dataISO: "2026-06-13T19:00:00",
+            
+            // Informações da partida
+            competicao: "Copa do Mundo FIFA 2026",
+            fase: "Grupo C",
+            estadio: "MetLife Stadium",
+            cidade: "East Rutherford, Nova York/Nova Jersey - EUA",
+            
+            // Links
+            linkFormulario: "https://forms.gle/SEU_LINK_AQUI",
+            whatsappNumero: "5577999410770"
+        };
+        
+        // Mensagem padrão WhatsApp
+        const mensagemWhatsApp = "Olá! Gostaria de tirar uma dúvida sobre o Bolão da Copa.";
+    </script>
+
+    <!-- ========== HEADER ========== -->
+    <div class="header">
+        <div class="project-badge">BOLÃO OFICIAL</div>
+        <h1 class="main-title">COPA DO MUNDO 2026</h1>
+        <div class="main-subtitle">Palpites • Transparência • Acompanhamento</div>
+    </div>
+
+    <!-- ========== HERO PRINCIPAL ========== -->
+    <div class="hero">
+        <div class="confronto">
+            <div class="confronto-time">
+                <div class="team">
+                    <img src="" alt="Brasil" class="team-flag" id="bandeiraCasa">
+                    <div class="team-name" id="timeCasaNome">Brasil</div>
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="team">
+                    <img src="" alt="Marrocos" class="team-flag" id="bandeiraVisitante">
+                    <div class="team-name" id="timeVisitanteNome">Marrocos</div>
+                </div>
+            </div>
+            <div class="match-info">
+                <div class="match-date" id="dataPartida">13 de Junho de 2026 • 19:00</div>
+                <div class="match-stadium" id="localPartida">MetLife Stadium - East Rutherford, Nova York/Nova Jersey - EUA</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== INFORMAÇÕES DA PARTIDA ========== -->
+    <div class="info-grid">
+        <div class="info-card">
+            <div class="info-icon"><i class="fas fa-calendar-alt"></i></div>
+            <div class="info-label">DATA</div>
+            <div class="info-value" id="infoData">--</div>
+        </div>
+        <div class="info-card">
+            <div class="info-icon"><i class="fas fa-clock"></i></div>
+            <div class="info-label">HORÁRIO (BRASÍLIA)</div>
+            <div class="info-value" id="infoHorario">--</div>
+        </div>
+        <div class="info-card">
+            <div class="info-icon"><i class="fas fa-trophy"></i></div>
+            <div class="info-label">COMPETIÇÃO</div>
+            <div class="info-value" id="infoCompeticao">--</div>
+        </div>
+        <div class="info-card">
+            <div class="info-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="info-label">FASE</div>
+            <div class="info-value" id="infoFase">--</div>
+        </div>
+    </div>
+
+    <!-- ========== CONTADOR REGRESSIVO ========== -->
+    <div class="countdown-section">
+        <div class="countdown-label"><i class="fas fa-hourglass-half"></i> PALPITES ENCERRAM EM</div>
+        <div class="countdown" id="countdown">
+            <div class="countdown-item">
+                <div class="countdown-number" id="dias">00</div>
+                <div class="countdown-unit">DIAS</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="horas">00</div>
+                <div class="countdown-unit">HORAS</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="minutos">00</div>
+                <div class="countdown-unit">MINUTOS</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="segundos">00</div>
+                <div class="countdown-unit">SEGUNDOS</div>
+            </div>
+        </div>
+        <div class="countdown-status" id="statusPalpites">Aguardando início da partida</div>
+    </div>
+
+    <!-- ========== BOTÃO PRINCIPAL ========== -->
+    <div class="btn-wrapper">
+        <a href="#" id="btnParticipar" class="btn-primary" target="_blank">
+            <i class="fas fa-pen-alt"></i> PARTICIPAR AGORA
+            <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <!-- ========== PARTICIPANTES CONFIRMADOS ========== -->
+    <div class="participants-section">
+        <div class="section-title">
+            <i class="fas fa-users"></i>
+            <span>Participantes Confirmados</span>
+        </div>
+        <div class="participants-grid" id="participantesList">
+            <!-- EDITE OS NOMES ABAIXO MANUALMENTE -->
+            <div class="participant-card">João Silva</div>
+            <div class="participant-card">Maria Oliveira</div>
+            <div class="participant-card">Carlos Souza</div>
+            <div class="participant-card">Ana Paula Lima</div>
+            <div class="participant-card">Rafael Mendes</div>
+            <div class="participant-card">Fernanda Costa</div>
+            <div class="participant-card">Lucas Almeida</div>
+            <div class="participant-card">Patrícia Santos</div>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.7rem; color: #999;">
+            <i class="fas fa-edit"></i> Lista atualizada manualmente pela organização
+        </p>
+    </div>
+
+    <!-- ========== COMO PARTICIPAR ========== -->
+    <div class="steps-section">
+        <div class="section-title">
+            <i class="fas fa-football-ball"></i>
+            <span>Como Participar</span>
+        </div>
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-title">Acesse o formulário</div>
+                <div class="step-desc">Clique em "Participar Agora"</div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-title">Preencha seus dados</div>
+                <div class="step-desc">Nome completo e palpite</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-title">Envie seu palpite</div>
+                <div class="step-desc">Registre o placar do jogo</div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-title">Aguarde a confirmação</div>
+                <div class="step-desc">Acompanhe os participantes</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== TRANSPARÊNCIA ========== -->
+    <div class="transparency-section">
+        <div class="section-title">
+            <i class="fas fa-shield-alt"></i>
+            <span>Transparência</span>
+        </div>
+        <div class="transparency-list">
+            <div class="transparency-item">
+                <i class="fas fa-database"></i>
+                <span>Registros armazenados no formulário oficial</span>
+            </div>
+            <div class="transparency-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Informações conferidas pela administração</span>
+            </div>
+            <div class="transparency-item">
+                <i class="fas fa-chart-bar"></i>
+                <span>Resultado atualizado após o encerramento</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== RODAPÉ ========== -->
+    <div class="footer">
+        <p><strong>Bolão da Copa</strong></p>
+        <p>Portal de acompanhamento de palpites esportivos</p>
+        <p>Desenvolvido por <strong>Fabricio Designer</strong> | <span id="anoAtual"></span></p>
+    </div>
+</div>
+
+<!-- ========== WHATSAPP FIXO ========== -->
+<a href="#" id="whatsappLink" class="whatsapp-fixed" target="_blank">
+    <i class="fab fa-whatsapp" style="font-size: 1.3rem;"></i>
+    ATENDIMENTO
+</a>
+
+<script>
+    (function() {
+        // ================= ATUALIZAÇÃO AUTOMÁTICA =================
+        
+        // 1. Atualizar bandeiras e nomes
+        document.getElementById('bandeiraCasa').src = jogo.bandeiraCasa;
+        document.getElementById('bandeiraVisitante').src = jogo.bandeiraVisitante;
+        document.getElementById('bandeiraCasa').alt = jogo.timeCasa;
+        document.getElementById('bandeiraVisitante').alt = jogo.timeVisitante;
+        document.getElementById('timeCasaNome').innerText = jogo.timeCasa;
+        document.getElementById('timeVisitanteNome').innerText = jogo.timeVisitante;
+        
+        // 2. Data da partida
+        const dataObj = new Date(jogo.dataISO);
+        const opcoesData = { year: 'numeric', month: 'long', day: 'numeric' };
+        const dataFormatada = dataObj.toLocaleDateString('pt-BR', opcoesData);
+        const horaFormatada = dataObj.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        
+        document.getElementById('dataPartida').innerHTML = `${dataFormatada} • ${horaFormatada}`;
+        document.getElementById('localPartida').innerHTML = `${jogo.estadio} - ${jogo.cidade}`;
+        
+        // 3. Cards de informação
+        document.getElementById('infoData').innerText = dataFormatada;
+        document.getElementById('infoHorario').innerText = horaFormatada;
+        document.getElementById('infoCompeticao').innerText = jogo.competicao;
+        document.getElementById('infoFase').innerText = jogo.fase;
+        
+        // 4. Contador regressivo completo (dias, horas, minutos, segundos)
+        function atualizarContador() {
+            const target = new Date(jogo.dataISO).getTime();
+            const agora = new Date().getTime();
+            const diff = target - agora;
+            
+            if (diff <= 0) {
+                document.getElementById('dias').innerText = '00';
+                document.getElementById('horas').innerText = '00';
+                document.getElementById('minutos').innerText = '00';
+                document.getElementById('segundos').innerText = '00';
+                document.getElementById('statusPalpites').innerHTML = '<i class="fas fa-lock"></i> Palpites Encerrados';
+                return;
+            }
+            
+            const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diff % (86400000)) / 3600000);
+            const minutos = Math.floor((diff % 3600000) / 60000);
+            const segundos = Math.floor((diff % 60000) / 1000);
+            
+            document.getElementById('dias').innerText = dias.toString().padStart(2, '0');
+            document.getElementById('horas').innerText = horas.toString().padStart(2, '0');
+            document.getElementById('minutos').innerText = minutos.toString().padStart(2, '0');
+            document.getElementById('segundos').innerText = segundos.toString().padStart(2, '0');
+            document.getElementById('statusPalpites').innerHTML = '<i class="fas fa-clock"></i> Encerramento em tempo real';
+        }
+        
+        atualizarContador();
+        setInterval(atualizarContador, 1000);
+        
+        // 5. Botão Participar
+        const btnParticipar = document.getElementById('btnParticipar');
+        if (btnParticipar && jogo.linkFormulario) {
+            btnParticipar.href = jogo.linkFormulario;
+        }
+        
+        // 6. WhatsApp
+        const whatsappLink = document.getElementById('whatsappLink');
+        if (whatsappLink && jogo.whatsappNumero) {
+            const numero = jogo.whatsappNumero.replace(/\D/g, '');
+            const msg = encodeURIComponent(mensagemWhatsApp);
+            whatsappLink.href = `https://wa.me/${numero}?text=${msg}`;
+        }
+        
+        // 7. Ano automático no rodapé
+        document.getElementById('anoAtual').innerText = new Date().getFullYear();
+        
+        // 8. Título da página
+        document.title = `Bolão da Copa | ${jogo.timeCasa} vs ${jogo.timeVisitante} - FIFA World Cup 2026`;
+    })();
+</script>
+
+<!-- 
+    ===================================================
+    INSTRUÇÕES DE MANUTENÇÃO:
+    
+    Para alterar para um novo jogo, edite APENAS o 
+    objeto "jogo" no início do script (linha ~145)
+    
+    Participantes: edite os nomes na div com 
+    id="participantesList" (linha ~310)
+    
+    Toda a página se atualiza automaticamente!
+    ===================================================
+-->
+</body>
+</html>
